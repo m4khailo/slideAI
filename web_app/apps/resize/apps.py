@@ -1,6 +1,6 @@
 from django.apps import AppConfig
 
 
-class GrayscaleAppConfig(AppConfig):
+class ResizeAppConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
-    name = 'grayscale_app'
+    name = 'apps.resize'
