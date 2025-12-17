@@ -1,16 +1,30 @@
 services:
   ml-training:
-      build: ./ml_service
-      container_name: ml-training
-      volumes:
-        - ./ml_service:/workspace
-        - ./shared_artifacts/models:/models
-        - ./shared_artifacts/data:/data
-        - ./shared_artifacts/images:/images
-      environment:
-        - MODEL_OUTPUT_PATH=/models
-      profiles: ["training"]
-      command: python src/train.py --epochs 10 --set-active
+    build: ./ml_service
+    container_name: ml-training
+    volumes:
+      - ./ml_service:/workspace
+      - ./shared_artifacts/models:/models
+      - ./shared_artifacts/data:/data
+      - ./shared_artifacts/images:/images
+    environment:
+      - MODEL_OUTPUT_PATH=/models
+    profiles: ["training"]
+    command: python src/train.py --epochs 10 --set-active
+
+  incremental-training:
+    build: ./ml_service
+    container_name: incremental-training-job
+    volumes:
+      - ./ml_service:/workspace
+      - ./shared_artifacts/models:/models
+      - ./shared_artifacts/data:/data
+      - ./shared_artifacts/images:/images
+    environment:
+      - MODEL_OUTPUT_PATH=/models
+    profiles: ["incremental-training"]
+    command: python src/incremental_training.py --model "/models/$(tr -d '[:space:]' < /models/active_model.txt)"
+
 
   ml-training-cpu:
     build: ./ml_service

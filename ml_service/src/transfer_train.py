@@ -17,3 +17,5 @@ def load_model(path: Path):
     return model
 
 model = load_model(MODEL_PATH)
+
+model.summary()
