@@ -23,8 +23,8 @@ services:
     environment:
       - MODEL_OUTPUT_PATH=/models
     profiles: ["incremental-training"]
-    command: python src/incremental_training.py --model "/models/$(tr -d '[:space:]' < /models/active_model.txt)"
-
+    command: >
+      bash -c "python src/incremental_train.py --model \"/models/$(tr -d '[:space:]' < /models/active_model.txt)\""
 
   ml-training-cpu:
     build: ./ml_service
