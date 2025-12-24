@@ -25,7 +25,7 @@ class TrainingConfigForm(forms.Form):
         label='Description',
         help_text='Describe what makes this training run different'
     )
-    
+
     epochs = forms.IntegerField(
         initial=15,
         min_value=1,
@@ -50,12 +50,45 @@ class TrainingConfigForm(forms.Form):
         max_value=512,
         label='Image Size (pixels)'
     )
-    
+
     validation_split = forms.FloatField(
         initial=0.2,
         min_value=0.1,
         max_value=0.5,
         label='Validation Split Ratio'
+    )
+
+class IncrementalTrainingConfigForm(forms.Form):
+    """Form for configuring a new incremental training run."""
+    description = forms.CharField(
+        widget=forms.Textarea(attrs={'rows': 3}),
+        required=False,
+        label='Description',
+        help_text='Describe what makes this training run different'
+    )
+    epochs = forms.IntegerField(
+        initial=10,
+        min_value=1,
+        max_value=100,
+        label='Epochs'
+    )
+    batch_size = forms.IntegerField(
+        initial=32,
+        min_value=8,
+        max_value=128,
+        label='Batch Size'
+    )
+    learning_rate = forms.FloatField(
+        initial=0.0005,
+        min_value=0.0001,
+        max_value=0.1,
+        label='Learning Rate'
+    )
+    image_size = forms.IntegerField(
+        initial=96,
+        min_value=64,
+        max_value=512,
+        label='Image Size (pixels)'
     )
 
 
@@ -71,4 +104,3 @@ class ModelDeploymentForm(forms.Form):
         required=False,
         label='Deployment Notes'
     )
-

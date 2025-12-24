@@ -27,8 +27,6 @@ services:
     environment:
       - MODEL_OUTPUT_PATH=/models
     profiles: ["incremental-training"]
-    command: >
-      bash -c "python src/incremental_train.py --model \"/models/$(tr -d '[:space:]' < /models/active_model.txt)\""
 
   # CPU-only training service for systems without GPU
   ml-training-cpu:
@@ -81,7 +79,7 @@ services:
       - ML_TRAINING_API_URL=http://ml-training:8003
     depends_on:
       - ml-inference
-      - ml-training
+      # - ml-training
 
   frontend:
     build: ./frontend

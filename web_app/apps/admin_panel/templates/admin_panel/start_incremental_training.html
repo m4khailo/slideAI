@@ -1,0 +1,63 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block title %}Incremental Training{% endblock %}
+
+{% block content %}
+
+<h1 style="margin-bottom: 1.5rem;">Incremental Training - {{ model.version_id }}</h1>
+<p style="margin-bottom: 2rem; color: #666;">This will fine-tune the selected model using newly uploaded data.</p>
+
+<div class="grid grid-2">
+    <div class="card">
+        <h2>Training Configuration</h2>
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="train">
+            <div class="form-group">
+                {{ training_form.description.label_tag }}
+                {{ training_form.description }}
+            </div>
+            <div class="form-group">
+                {{ training_form.epochs.label_tag }}
+                {{ training_form.epochs }}
+            </div>
+            <div class="form-group">
+                {{ training_form.batch_size.label_tag }}
+                {{ training_form.batch_size }}
+            </div>
+            <div class="form-group">
+                {{ training_form.learning_rate.label_tag }}
+                {{ training_form.learning_rate }}
+            </div>
+            <div class="form-group">
+                {{ training_form.image_size.label_tag }}
+                {{ training_form.image_size }}
+            </div>
+            <div class="form-group">
+                {{ training_form.validation_split.label_tag }}
+                {{ training_form.validation_split }}
+            </div>
+            <button type="submit" class="btn btn-primary">Start Incremental Training</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Upload Incremental Data</h2>
+        <p style="margin-bottom: 1rem; color: #666;">
+            Upload new labeled images to be included in incremental training.
+        </p>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="upload">
+            <div class="form-group">
+                {{ upload_form.data_file.label_tag }}
+                {{ upload_form.data_file }}
+                <small>{{ upload_form.data_file.help_text }}</small>
+            </div>
+            <button type="submit" class="btn btn-secondary">Upload Data</button>
+            <a href="{% url 'admin_panel:view_images' %}" class="btn btn-link">View Uploaded Images</a>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

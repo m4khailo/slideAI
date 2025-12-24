@@ -20,6 +20,8 @@ urlpatterns = [
     path('models/<int:model_id>/delete/', views.delete_model, name='delete_model'),
     path('models/compare/', views.compare_models, name='compare_models'),
     path('models/performance/', views.performance_overview, name='performance_overview'),
+    
+    path('models/<int:model_id>/incremental_training/', views.start_incremental_training, name='start_incremental_training'),
 
     # Data Upload
     path('data/upload/', views.upload_data, name='upload_data'),
