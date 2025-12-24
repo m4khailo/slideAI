@@ -388,7 +388,7 @@ def start_incremental_training(request, model_id):
                         f"Incremental training started for model {model.version_id} "
                         f"(run: {training_run.run_id})"
                     )
-                    return redirect('admin_panel:dashboard')
+                    return redirect('admin_panel:training_status')
 
                 except Exception as e:
                     messages.error(

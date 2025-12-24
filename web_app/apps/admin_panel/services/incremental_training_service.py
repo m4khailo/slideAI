@@ -20,7 +20,6 @@ class IncrementalTrainingService:
     def start_training(self, model: ModelVersion, config: dict, user):
 
         """Start an incremental training run using an existing base model."""
-        run_id = f"incr_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:6]}"
         version_name = f"{model.version_id}_incr"
 
         base_model_path = Path(settings.MODEL_PATH) / model.model_file
@@ -64,7 +63,7 @@ class IncrementalTrainingService:
             raise RuntimeError(f"Failed to start incremental training: {e}")
 
         training_run = TrainingRun.objects.create(
-            run_id=run_id,
+            run_id=job_id,
             status='pending',
             started_by=user,
             config={
