@@ -232,5 +232,12 @@ shared_artifacts/images-old
 .idea/
 .env/
 .vite/
-
 media/
+
+# Ignore large archives and temp artifacts
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+>>>>>>> main
